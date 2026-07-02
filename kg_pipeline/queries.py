@@ -270,11 +270,13 @@ if __name__ == "__main__":
     """
     Example: How to use these queries
     """
+    from pathlib import Path
     from neo4j import GraphDatabase
     import os
     from dotenv import load_dotenv
     
-    load_dotenv()
+    ROOT_DIR = Path(__file__).resolve().parents[1]
+    load_dotenv(ROOT_DIR / ".env")
     
     driver = GraphDatabase.driver(
         os.getenv("NEO4J_URI"),

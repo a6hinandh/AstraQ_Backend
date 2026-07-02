@@ -216,6 +216,13 @@ mosdac-scraper/data/
 mosdac-scraper/scripts/data
 mosdac-scraper/logs
 
+# Deployment/build artifacts
+lambda_deployment.zip
+package/
+
+# RAG vector store index files (regenerated, not source)
+rag_pipeline/faiss_store/
+
 # Crawl & parse logs
 *.log
 static_pipeline/**/*.log
@@ -233,4 +240,17 @@ test_*.py
 config.yaml
 *.env
 .env.*
+!.env.example
+
+# Firebase service account variants
+*-firebase-adminsdk-*.json
+firebase-adminsdk*.json
+
+# Secrets folders
+secrets/
+credentials/
+
+# Neo4j local notes
+neo4j*.txt
+neo4j*.env
 mosdac-scraper/logs/no_cards_20251207_203407.png

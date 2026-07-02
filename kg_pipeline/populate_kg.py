@@ -6,10 +6,12 @@ Enhanced Knowledge Graph Population from metadata_report.txt
 import os
 import re
 import ast
+from pathlib import Path
 from neo4j import GraphDatabase
 from dotenv import load_dotenv
 
-load_dotenv()
+ROOT_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT_DIR / ".env")
 
 
 METADATA_REPORT_PATH = os.path.join(
